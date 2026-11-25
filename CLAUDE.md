@@ -84,10 +84,12 @@ Enabled plugins (`typescript-lsp`, `pyright-lsp`) are installed per-machine by `
 Setup scripts for fresh installs (`setup.sh` sources the others):
 
 - `setup.sh` - Main entry point: clones repo (or ff-only pulls if present, aborting if that fails), runs the scripts below
-- `utils.sh` - Helpers: `get_current_os`, `eval_if_os`, `brew_ensure_installed`
+- `utils.sh` - Helpers: `get_current_os`, `eval_if_os`, `brew_ensure_installed`. `eval_if_os` targets: `macos`, `ubuntu`, `fedora`, `linux` (ubuntu + fedora), `linux-desktop` (linux with `systemctl get-default` = `graphical.target`, i.e. not the droplets)
 - `github-setup.sh` - Git identity + ssh key generation
 - `install-fonts.sh` - Font install (linux: symlink + fc-cache, macos: copy to ~/Library/Fonts)
 - `homebrew-setup.sh` - Homebrew + package installation
+- `docker-setup.sh` - Docker engine via get.docker.com (linux only; macOS uses Docker Desktop/OrbStack installed manually)
+- `libreoffice-setup.sh` - LibreOffice (macOS: brew cask, linux-desktop: apt/dnf; skipped on servers)
 - `neovim-setup.sh` - Neovim config symlink
 - `kitty-setup.sh` - Kitty install (macOS: brew cask, linux: official binary bundle) + config symlink
 - `zsh-setup.sh` - Zsh/oh-my-zsh setup
@@ -99,7 +101,7 @@ Setup scripts for fresh installs (`setup.sh` sources the others):
 
 ## Platform Support
 
-Machines in use: macOS laptop, a kubuntu desktop, and an Ubuntu server. All three run the full `setup.sh`.
+Machines in use: macOS laptop, a kubuntu desktop, and Ubuntu servers (DigitalOcean droplets: at least one always up for production, others created and destroyed as needed). All run the full `setup.sh`; both kubuntu and the droplets report as `ubuntu`, so use the `linux-desktop` target for anything that shouldn't land on servers.
 
 Uses symlinks for OS-specific configs (created by setup scripts, gitignored):
 

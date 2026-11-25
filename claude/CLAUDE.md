@@ -2,6 +2,10 @@ If my message includes a question or anything that needs clarification, do NOT e
 
 Do not ever perform a "git push" command of any kind.
 
+## Office files
+
+Microsoft Office (Word, Excel, PowerPoint) is installed in `/Applications` on the Mac, and LibreOffice (`soffice`) is installed on the Mac and the Linux desktop. Use `soffice --headless` for scripted work (formula recalc, PDF conversion); use MS Office via AppleScript only when exact Office rendering matters.
+
 ## File references
 
 When mentioning files in your responses, write them as plain paths relative to the directory the session was launched from (your primary working directory), with a `:line` suffix when a specific line is relevant — e.g. `workspaces/database/schemas/users.ts:42`. My terminal turns these into clickable links that resolve against that directory, so keep paths relative to it even if you `cd` elsewhere while working. For files outside the working directory, use an absolute path. Never use `file://` URLs.

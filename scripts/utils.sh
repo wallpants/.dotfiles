@@ -31,13 +31,18 @@ get_current_os() {
 # * "ubuntu"
 # * "macos"
 # * "linux" - this targets both "fedora" and "ubuntu"
+# * "linux-desktop" - "linux" machines that boot into a graphical session
+#   (servers like DigitalOcean droplets default to multi-user.target)
 eval_if_os() {
   local os="$1"
   local operation="$2"
   local current_os=$(get_current_os)
 
-  if [[ "$os" == "linux" ]]; then
+  if [[ "$os" == "linux" || "$os" == "linux-desktop" ]]; then
     if [[ !("$current_os" == "fedora" || "$current_os" == "ubuntu") ]]; then
+      return
+    fi
+    if [[ "$os" == "linux-desktop" && "$(systemctl get-default 2>/dev/null)" != "graphical.target" ]]; then
       return
     fi
   elif [[ "$current_os" != "$os" ]]; then
