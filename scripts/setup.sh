@@ -26,3 +26,8 @@ source ~/.dotfiles/scripts/kitty-setup.sh
 source ~/.dotfiles/scripts/zsh-setup.sh
 source ~/.dotfiles/scripts/claude-setup.sh
 source ~/.dotfiles/scripts/nvim-sync.sh
+
+# printed last so the installers' output doesn't bury it
+echo
+echo "=== SSH public key (~/.ssh/id_ed25519.pub) ==="
+cat ~/.ssh/id_ed25519.pub
