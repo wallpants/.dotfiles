@@ -46,7 +46,16 @@ alias :Q="exit"
 alias dotfiles="cd ~/.dotfiles"
 alias dotfiles-sync='bash -c "$(curl -L https://raw.githubusercontent.com/wallpants/.dotfiles/main/scripts/setup.sh)"'
 alias public="cat ~/.ssh/id_ed25519.pub"
-alias ssh="nohup lemonade server > /dev/null 2>&1 &! kitty +kitten ssh -R 2489:127.0.0.1:2489"
+# kitten ssh only works from an interactive kitty terminal; anything else
+# (scripts, Claude Code) gets plain ssh
+function ssh {
+    if [[ -t 0 && -t 1 && -n $KITTY_WINDOW_ID ]]; then
+        nohup lemonade server >/dev/null 2>&1 &!
+        kitty +kitten ssh -R 2489:127.0.0.1:2489 "$@"
+    else
+        command ssh "$@"
+    fi
+}
 alias t='tmux new -A -s main'
 
 ## ls aliases
