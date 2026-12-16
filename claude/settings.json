@@ -30,12 +30,21 @@
     "swift-lsp@claude-plugins-official": false
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
   "tui": "fullscreen",
   "theme": "dark-daltonized",
   "editorMode": "vim",
   "verbose": false,
+  "idleCompaction": false,
   "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
   "useAutoModeDuringPlan": true,
-  "idleCompaction": false
+  "model": "fable"
 }
