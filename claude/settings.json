@@ -23,9 +23,13 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); model=$(echo \"$input\" | jq -r '.model.display_name'); pct=$(echo \"$input\" | jq -r '.context_window.used_percentage // 0 | floor'); filled=$((pct / 10)); [ $filled -gt 10 ] && filled=10; bar=''; i=0; while [ $i -lt 10 ]; do if [ $i -lt $filled ]; then bar=\"${bar}█\"; else bar=\"${bar}░\"; fi; i=$((i + 1)); done; printf '%s  %s %s%%' \"$model\" \"$bar\" \"$pct\""
+  },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": false,
     "swift-lsp@claude-plugins-official": false
   },
@@ -36,11 +40,10 @@
     },
     "claude-fable-5-2": {
       "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "input=$(cat); model=$(echo \"$input\" | jq -r '.model.display_name'); pct=$(echo \"$input\" | jq -r '.context_window.used_percentage // 0 | floor'); filled=$((pct / 10)); [ $filled -gt 10 ] && filled=10; bar=''; i=0; while [ $i -lt 10 ]; do if [ $i -lt $filled ]; then bar=\"${bar}█\"; else bar=\"${bar}░\"; fi; i=$((i + 1)); done; printf '%s  %s %s%%' \"$model\" \"$bar\" \"$pct\""
   },
   "tui": "fullscreen",
   "theme": "dark-daltonized",
@@ -49,6 +52,5 @@
   "idleCompaction": false,
   "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
-  "useAutoModeDuringPlan": true,
-  "model": "fable"
+  "useAutoModeDuringPlan": true
 }
